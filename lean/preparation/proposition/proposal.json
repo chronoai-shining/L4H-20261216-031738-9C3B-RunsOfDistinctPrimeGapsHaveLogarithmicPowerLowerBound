@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "List the primes in increasing order as $p_0=2,p_1=3,p_2=5,\\ldots$ and put $d_n=p_{n+1}-p_n$ for each integer $n\\ge 0$.",
+      "id": "prime-gaps",
+      "lean_fragment": "let gap := fun n : ℕ => Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a real constant $c>0$ such that",
+      "id": "fixed-positive-exponent",
+      "lean_fragment": "∃ c : ℝ, 0 < c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every sufficiently large real $x$?",
+      "id": "eventually-real",
+      "lean_fragment": "∀ᶠ x : ℝ in atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bound $n<x$ applies to the starting index only. The run can extend past $x$.",
+      "id": "starting-index-cutoff",
+      "lean_fragment": "∃ n H : ℕ, (n : ℝ) < x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a run of $H$ consecutive gaps $d_n,d_{n+1},\\ldots,d_{n+H-1}$ that are pairwise distinct. The case $H=0$ denotes the empty run.",
+      "id": "consecutive-distinct-gaps",
+      "lean_fragment": "Set.InjOn gap (Set.Ico n (n + H))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $x>1$, let $h(x)$ be the largest nonnegative integer $H$ such that some integer $n$ with $0\\le n<x$ starts a run of $H$ consecutive gaps $d_n,d_{n+1},\\ldots,d_{n+H-1}$ that are pairwise distinct.",
+      "id": "maximum-and-witness",
+      "lean_fragment": "∃ n H : ℕ, (n : ℝ) < x ∧ (Real.log x) ^ c < (H : ℝ) ∧\n      Set.InjOn gap (Set.Ico n (n + H))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$h(x)>(\\log x)^c$",
+      "id": "strict-log-power-bound",
+      "lean_fragment": "(Real.log x) ^ c < (H : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-47a99a949b5a192def24de1f63b9af05f06cc18c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records the historically posed bound with one positive exponent and a witness for every sufficiently large real cutoff. A run starts strictly before the cutoff and may continue past it.",
+      "credit": "Paul Erdős posed this lower-bound question in 1985. Przemek Chojecki’s April 2026 note proves a stronger unconditional bound, and Chojecki credits GPT-5.5 Pro in his public account of the result.",
+      "motivation": "Prime gaps can repeat when several consecutive primes are examined. Erdős asked how fast the length of the longest repetition-free run must grow as the range of eligible starting positions expands.",
+      "statement": "Does there exist a real constant $c>0$ such that $h(x)>(\\log x)^c$ for every sufficiently large real $x$?",
+      "title": "Erdős’s conjecture on a logarithmic power lower bound for runs of distinct prime gaps"
+    },
+    "zh": {
+      "contribution": "Lean 陈述固定一个正指数，并对每个充分大的实数截点要求一个见证。间隔串的起点严格小于截点，串本身可以越过截点。",
+      "credit": "保罗·埃尔德什于 1985 年提出这个下界问题。Przemek Chojecki 在 2026 年 4 月的书面解中证明了更强的无条件下界，并在公开讨论中署明 GPT-5.5 Pro 对该结果的贡献。",
+      "motivation": "沿素数序列逐个考察间隔时，同一个间隔可能重复出现。埃尔德什问，随着可选起点范围扩大，最长的连续互异间隔串至少以多快的速度增长。",
+      "statement": "是否存在实常数 $c>0$，使得对所有充分大的实数 $x$，都有 $h(x)>(\\log x)^c$？",
+      "title": "埃尔德什关于连续互异素数间隔串的对数幂下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-031738-9C3B-RunsOfDistinctPrimeGapsHaveLogarithmicPowerLowerBound",
+  "review_scope": {
+    "boundary_cases": "$n=x$ 被排除，末项可以超过 $x$。空串区间为空且不可能给出最终的正下界。整数与非整数截点均可用 $M=\\lfloor x\\rfloor$ 和 $n<M\\le x$ 检查。",
+    "correspondence": {
+      "conclusion": "一个实常数 $c>0$ 使每个足够大的实数 $x$ 都有一个起点小于 $x$ 的连续互异间隔串，其长度严格大于 $(\\log x)^c$。",
+      "correspondence": "目标把 $h(x)$ 的最大值下界改写为存在见证。若有超界的可行长度，最大值至少同样大。若最大值超界，取实现它的起点和长度即可。",
+      "definitions": "递增枚举素数并取相邻差。在自然数半开区间 $[n,n+H)$ 上检查间隔函数的单射性。该区间正好列出稿件所写的 $H$ 项。",
+      "hypotheses": "实数截点最终可取 $x>1$。起点与长度为自然数，起点转换为实数后须严格小于截点。书面定理 1 的下界无附加猜想前提。",
+      "reviewer": "site-review-dBoA2lVC9WXe1rop55GicYRjP0KS8su-c1F6UGTqmTk",
+      "scope": "本题登记 Erdős #852 的严格对数幂下界。间隔串可越过截点。Chojecki 2026 年定理 1 与第 3 节为该结论提供已知的书面证明。[书面解](https://www.ulam.ai/research/erdos852.pdf#page=1)",
+      "source_statement": "Erdős 1985 年原文第 5 节印刷第 79 页在式（12）前提出 $h(x)>(\\log x)^a$ 对某个 $a>0$ 成立。固定索引题面和上游 Lean 第一问将其具体化为一个指数对所有充分大的实数有效。[原文](https://users.renyi.hu/~p_erdos/1985-17.pdf#page=6) · [题面索引](https://www.erdosproblems.com/852#content)"
+    },
+    "dependencies": "Lean 陈述使用 Mathlib 的素数枚举、自然数半开区间、集合单射、实数对数与实数幂、上尾滤子。书面证明的主要输入为素数定理、Selberg 上界筛与仿射线性族的奇异级数平均估计。",
+    "domains": "指数与截点属于实数，起点与长度属于自然数。序列从 $p_0=2$ 开始，实数比较通过自然数强制转换进行。书面解从 $p_1=2$ 编号，减一即可对应目标下标。",
+    "nonvacuity": "对 $x>1$ 有合格起点零，且有限起点上的可行长度都有上界，故 $h(x)$ 存在。由于正指数的对数幂发散，目标要求随着 $x$ 增长找到任意长的合格串。",
+    "preparer": "site-publication-47a99a949b5a192def24de1f63b9af05f06cc18c",
+    "reviewer": "site-review-dBoA2lVC9WXe1rop55GicYRjP0KS8su-c1F6UGTqmTk",
+    "source_sha256": "d154c383b2f6e7ec96a0392de82761aa467d3aba74b5cf75b5832c31bea93415",
+    "target_digest": "f0a6339080e853e929b65ce52d44627139d155e39a1d2abfeddf6901d5699365"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section 5, printed page 79, the logarithmic lower-bound conjecture immediately before equation (12).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture in the cited 1985 chapter. Przemek Chojecki proved a stronger unconditional lower bound in his note dated April 24, 2026, Theorem 1 and Section 3. Chojecki credits GPT-5.5 Pro in his public discussion of the result.",
+    "revision": "47a99a949b5a192def24de1f63b9af05f06cc18c",
+    "sha256": "d154c383b2f6e7ec96a0392de82761aa467d3aba74b5cf75b5832c31bea93415"
+  },
+  "source_digest": "d154c383b2f6e7ec96a0392de82761aa467d3aba74b5cf75b5832c31bea93415",
+  "sources": {
+    "README.md": {
+      "sha256": "d154c383b2f6e7ec96a0392de82761aa467d3aba74b5cf75b5832c31bea93415"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\n\ndef wishpool_target_prop : Prop :=\n  let gap := fun n : ℕ => Nat.nth Nat.Prime (n + 1) - Nat.nth Nat.Prime n\n  ∃ c : ℝ, 0 < c ∧ ∀ᶠ x : ℝ in atTop,\n    ∃ n H : ℕ, (n : ℝ) < x ∧ (Real.log x) ^ c < (H : ℝ) ∧\n      Set.InjOn gap (Set.Ico n (n + H))\n",
+    "state": "preparing",
+    "target_digest": "f0a6339080e853e929b65ce52d44627139d155e39a1d2abfeddf6901d5699365"
+  },
+  "target_id": "proposition"
+}
