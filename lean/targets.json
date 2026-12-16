@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-031738-9C3B-RunsOfDistinctPrimeGapsHaveLogarithmicPowerLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f0a6339080e853e929b65ce52d44627139d155e39a1d2abfeddf6901d5699365",
+      "source": {
+        "revision": "54ec67b0d4074bb18ede2a4ee6fa7d04ba4b80d2",
+        "path": "README.md",
+        "sha256": "3224bd23887cafb3d6b192ff9349b6e79696fffd051718edb08e75e8c8604b62",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 5, printed page 79, the logarithmic lower-bound conjecture immediately before equation (12).",
+        "prior_credit": "Paul Erdős posed the conjecture in the cited 1985 chapter. Przemek Chojecki proved a stronger unconditional lower bound in his note dated April 24, 2026, Theorem 1 and Section 3. Chojecki credits GPT-5.5 Pro in his public discussion of the result."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real constant $c>0$ such that $h(x)>(\\log x)^c$ for every sufficiently large real $x$?",
+          "title": "Erdős’s conjecture on a logarithmic power lower bound for runs of distinct prime gaps",
+          "value": "Formalizing this question records a quantitative growth rate for the longest run of consecutive prime gaps with no repetitions. The target fixes the starting-index cutoff and makes the strict eventual lower bound explicit."
+        },
+        "zh": {
+          "statement": "是否存在实常数 $c>0$，使得对所有充分大的实数 $x$，都有 $h(x)>(\\log x)^c$？",
+          "title": "埃尔德什关于连续互异素数间隔串的对数幂下界猜想",
+          "value": "形式化记录了连续素数间隔互不重复时，最长间隔串长度的定量增长要求。命题明确限定起始下标，并写明下界对所有充分大的实数严格成立。"
+        }
+      }
+    }
+  }
 }
