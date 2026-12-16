@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f0a6339080e853e929b65ce52d44627139d155e39a1d2abfeddf6901d5699365",
-      "source": {
-        "revision": "47a99a949b5a192def24de1f63b9af05f06cc18c",
-        "path": "README.md",
-        "sha256": "d154c383b2f6e7ec96a0392de82761aa467d3aba74b5cf75b5832c31bea93415",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Section 5, printed page 79, the logarithmic lower-bound conjecture immediately before equation (12).",
-        "prior_credit": "Paul Erdős posed the conjecture in the cited 1985 chapter. Przemek Chojecki proved a stronger unconditional lower bound in his note dated April 24, 2026, Theorem 1 and Section 3. Chojecki credits GPT-5.5 Pro in his public discussion of the result."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real constant $c>0$ such that $h(x)>(\\log x)^c$ for every sufficiently large real $x$?",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于连续互异素数间隔串的对数幂下界猜想",
           "value": "形式化记录了连续素数间隔互不重复时，最长间隔串长度的定量增长要求。命题明确限定起始下标，并写明下界对所有充分大的实数严格成立。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "$n=x$ 被排除，末项可以超过 $x$。空串区间为空且不可能给出最终的正下界。整数与非整数截点均可用 $M=\\lfloor x\\rfloor$ 和 $n<M\\le x$ 检查。",
+        "correspondence": {
+          "conclusion": "一个实常数 $c>0$ 使每个足够大的实数 $x$ 都有一个起点小于 $x$ 的连续互异间隔串，其长度严格大于 $(\\log x)^c$。",
+          "correspondence": "目标把 $h(x)$ 的最大值下界改写为存在见证。若有超界的可行长度，最大值至少同样大。若最大值超界，取实现它的起点和长度即可。",
+          "definitions": "递增枚举素数并取相邻差。在自然数半开区间 $[n,n+H)$ 上检查间隔函数的单射性。该区间正好列出稿件所写的 $H$ 项。",
+          "hypotheses": "实数截点最终可取 $x>1$。起点与长度为自然数，起点转换为实数后须严格小于截点。书面定理 1 的下界无附加猜想前提。",
+          "reviewer": "site-review-dBoA2lVC9WXe1rop55GicYRjP0KS8su-c1F6UGTqmTk",
+          "scope": "本题登记 Erdős #852 的严格对数幂下界。间隔串可越过截点。Chojecki 2026 年定理 1 与第 3 节为该结论提供已知的书面证明。[书面解](https://www.ulam.ai/research/erdos852.pdf#page=1)",
+          "source_statement": "Erdős 1985 年原文第 5 节印刷第 79 页在式（12）前提出 $h(x)>(\\log x)^a$ 对某个 $a>0$ 成立。固定索引题面和上游 Lean 第一问将其具体化为一个指数对所有充分大的实数有效。[原文](https://users.renyi.hu/~p_erdos/1985-17.pdf#page=6) · [题面索引](https://www.erdosproblems.com/852#content)"
+        },
+        "dependencies": "Lean 陈述使用 Mathlib 的素数枚举、自然数半开区间、集合单射、实数对数与实数幂、上尾滤子。书面证明的主要输入为素数定理、Selberg 上界筛与仿射线性族的奇异级数平均估计。",
+        "domains": "指数与截点属于实数，起点与长度属于自然数。序列从 $p_0=2$ 开始，实数比较通过自然数强制转换进行。书面解从 $p_1=2$ 编号，减一即可对应目标下标。",
+        "evidence": {
+          "audit_sha256": "0a2dcea2ca46bfa0b9396a09ed05fdfdb809e13a2f0d7cf020b2e0c693d388d7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "981d600346d6d470459f557e5d350d16302888b4220c1448419d62d3847f1f3b"
+        },
+        "nonvacuity": "对 $x>1$ 有合格起点零，且有限起点上的可行长度都有上界，故 $h(x)$ 存在。由于正指数的对数幂发散，目标要求随着 $x$ 增长找到任意长的合格串。",
+        "preparer": "site-publication-47a99a949b5a192def24de1f63b9af05f06cc18c",
+        "reviewer": "site-review-dBoA2lVC9WXe1rop55GicYRjP0KS8su-c1F6UGTqmTk",
+        "source_sha256": "d154c383b2f6e7ec96a0392de82761aa467d3aba74b5cf75b5832c31bea93415",
+        "target_digest": "f0a6339080e853e929b65ce52d44627139d155e39a1d2abfeddf6901d5699365"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section 5, printed page 79, the logarithmic lower-bound conjecture immediately before equation (12).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture in the cited 1985 chapter. Przemek Chojecki proved a stronger unconditional lower bound in his note dated April 24, 2026, Theorem 1 and Section 3. Chojecki credits GPT-5.5 Pro in his public discussion of the result.",
+        "revision": "47a99a949b5a192def24de1f63b9af05f06cc18c",
+        "sha256": "d154c383b2f6e7ec96a0392de82761aa467d3aba74b5cf75b5832c31bea93415"
+      },
+      "state": "ready",
+      "target_digest": "f0a6339080e853e929b65ce52d44627139d155e39a1d2abfeddf6901d5699365"
     }
   }
 }
