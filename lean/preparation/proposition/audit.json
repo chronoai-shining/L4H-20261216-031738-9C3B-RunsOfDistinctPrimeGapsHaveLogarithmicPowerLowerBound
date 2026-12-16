@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "例如 $d_0=3-2=1$，$d_1=5-3=2$，$d_2=7-5=2$，零起始和重复间隔都能直接检查。",
+      "clause": "prime-gaps",
+      "conclusion": "函数在下标 $n$ 上恰取从 $p_n$ 到下一个素数 $p_{n+1}$ 的距离，比较的是这些差值。",
+      "definitions": "$\\mathrm{Nat.nth}$ 按次序枚举满足素数谓词的自然数，从下标零取到 $2$，相邻项差为 $d_n$。",
+      "dependencies": "固定上游 $\\texttt{erdos\\_852.parts.i}$ 通过 $\\texttt{primeGap}$ 与 $\\texttt{DistinctGapRun}$ 使用同一零起始序列，目标题直接在 Mathlib 中写出相邻素数之差。",
+      "hypotheses": "素数无穷保证任意下标都对应一个素数，严格递增保证自然数减法所得正差与通常整数差相同。",
+      "nonvacuity": "素数下标至少有 $0,1,2,3$ 且还能任意延伸，所有待比较的间隔都有确定的正自然数值。",
+      "quantifiers": "间隔函数对每个自然数 $n$ 定义，先有同一个素数序列，再在所有实数截点下使用它。",
+      "scope_and_credit": "Erdős 用相邻素数的差定义间隔。Chojecki 的素数序列从 $p_1=2$ 编号，将其下标减一后每个间隔值保持相同。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指数零被排除。取 $c=1/3$ 时若只知系数 $C>0$，系数可能小于一，所以取严格小于三分之一的指数。",
+      "clause": "fixed-positive-exponent",
+      "conclusion": "例如选 $c=1/4$，全部后续的截点共享这一指数，各截点仍可有不同的起点与串长。",
+      "definitions": "正性是实数序上的 $0<c$。即使写出有理数 $1/4$ 作为见证，它在命题中也是实数。",
+      "dependencies": "在对数为正的尾区间，实数幂法则给出 $C(\\log x)^{1/3}/(\\log x)^c=C(\\log x)^{1/3-c}$，后者趋于无穷。",
+      "hypotheses": "书面证明给出一个绝对正系数 $C$，于是选定任何 $0<c<1/3$ 后，统一放大截点即可。",
+      "nonvacuity": "在 $x>1$ 的尾区间，任取固定正指数都有 $(\\log x)^c\\to\\infty$，故证据必须给出无界的串长。",
+      "quantifiers": "实数 $c$ 的存在量词在实数截点的最终量词之前，因此同一个 $c$ 对整个实数尾区间有效。",
+      "scope_and_credit": "Erdős 在第 79 页写出某个 $a>0$，稿件把指数记为 $c$。Chojecki 定理 1 提供了能固定该指数的定量界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "整数点有 $M=x$，仍可从 $n<M$ 得 $n<x$。非整数点有 $M<x$，同一推导仍保持严格性。",
+      "clause": "eventually-real",
+      "conclusion": "给定足够大的任意实数 $x$，令 $M=\\lfloor x\\rfloor$，取 $N=p_M$ 后有 $\\pi(N)=M$，从而能把证明中的起点用于该实数 $x$。",
+      "definitions": "$\\texttt{atTop}$ 取实数的上尾滤子。含 $x\\ge X$ 与含 $x>X$ 的两种尾区间描述可通过提高阈值互换。",
+      "dependencies": "第 3 节用 $p_M\\sim M\\log M$ 与 $M/x\\to1$ 得 $\\log p_M\\sim\\log M\\sim\\log x$，使素数值规模上的界成为实数下标截点上的界。",
+      "hypotheses": "阈值可提高到大于 $1$，使稿件中 $h(x)$ 的定义条件与 $\\log x>0$ 同时成立。",
+      "nonvacuity": "实数序的每个尾区间包含任意大的整数和非整数，且 $M$ 随 $x$ 趋于无穷，所以证明的阈值最终适用。",
+      "quantifiers": "实数上的最终量词表示存在实阈值 $X$，使每个实数 $x\\ge X$ 都有见证，阈值可依赖已选指数。",
+      "scope_and_credit": "固定上游的正文明确把原文的渐近语句解释为所有充分大实数上的断言。Chojecki 定理 1 同样对实变量作最终断言。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 $x=3$ 时起点 $n=3$ 不合格。对任意 $x>3$，该起点通过截点条件，且串项仍按半开区间检查。",
+      "clause": "starting-index-cutoff",
+      "conclusion": "例如 $x=2.5$ 时，$n=2$ 开始的 $d_2=2,d_3=4$ 合格，尽管第二个间隔的下标 $3$ 已超过 $x$。",
+      "definitions": "自然数类型自带 $n\\ge0$，强制转换把 $n$ 嵌入实数序。后续半开区间由 $n$ 与 $n+H$ 两端定出。",
+      "dependencies": "书面解采用一基下标 $n_1<M$，目标采用 $n_0=n_1-1$。由 $M\\le x$ 可得 $0\\le n_0<x$，并保留每个后续间隔。",
+      "hypotheses": "原文的存在条件是某个 $n<x$。固定稿中没有在可用见证的条件里约束末项下标。",
+      "nonvacuity": "每个 $x>1$ 至少容许 $n=0$，且容许的起点随 $x$ 增大而保留，所以 $h$ 单调不减。",
+      "quantifiers": "每个足够大的实数截点各自允许选择自然数起点 $n$ 与自然数串长 $H$，实数不等式只含 $n$ 与 $x$。",
+      "scope_and_credit": "第 79 页把 $n<x$ 放在连续间隔列表的起点处。第 3 节找到位于前 $M$ 个素数内的整串，这样的串也符合只限定起点的原命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "$H=0$ 时区间为空，$H=1$ 时只有 $n$，两者都满足单射。$n+H$ 始终是区间外的第一个下标。",
+      "clause": "consecutive-distinct-gaps",
+      "conclusion": "区间上的单射等价于这些连续间隔的两两互异，因此每个合格见证都覆盖从起点到末项的全部间隔。",
+      "definitions": "自然数区间 $[n,n+H)$ 由 $n+j$ 且 $0\\le j<H$ 的所有下标组成，给出恰好 $H$ 个相邻间隔。",
+      "dependencies": "书面解第 3 节按同一连续区间中 $0\\le i<j<H$ 且 $d_{n+i}=d_{n+j}$ 定义坏块，排除这类块恰好得到区间单射。",
+      "hypotheses": "比较只需要同一串里的两个下标都属于区间。若不同下标对应相同差值，整串即不满足互异条件。",
+      "nonvacuity": "从 $n=0$ 开始的长度二间隔为 $1,2$，符合单射。加上第三个间隔 $2$ 后产生一次重复。",
+      "quantifiers": "对半开区间内任意两个自然数下标，若两个间隔值相等，单射条件要求下标相等。",
+      "scope_and_credit": "Erdős 列出从 $d_n$ 到 $d_{n+h(x)-1}$ 的所有间隔。Chojecki 的坏块判据同样允许间隔值升降，只排除重复。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空串使可行长度集合非空，截短合格串仍可行。处于 $x>1$ 时，空串虽然可行，却达不到正的对数幂下界。",
+      "clause": "maximum-and-witness",
+      "conclusion": "最大值实现后，$h(x)>(\\log x)^c$ 与存在长度 $H>(\\log x)^c$ 的合格串等价，故可直接表达见证。",
+      "definitions": "若 $H$ 可行则 $h(x)\\ge H$。若 $h(x)$ 已超过给定实数，只需取实现最大值的起点及 $H=h(x)$。",
+      "dependencies": "最大值有限性的论证使用素数增长上界与正整数互异。Lean 直接量化见证，使目标陈述无需引入最大值函数。",
+      "hypotheses": "起点集合有限且含零。对固定 $n$，互异正间隔的和至少为 $H(H+1)/2$，而 $p_{n+H}-p_n=O(H\\log H)$，故可行长度有上界。",
+      "nonvacuity": "比如对 $x=2.5$，从 $n=2$ 开始的两个间隔就给出 $h(x)\\ge2$，最大值概念确实容纳非空的见证。",
+      "quantifiers": "对每个 $x>1$，先由全部 $n<x$ 的可行串长定义最大值。给定下界后，任一超出下界的 $(n,H)$ 即可作见证。",
+      "scope_and_credit": "Erdős 以最大值表述下界，固定上游的第一问采用可行见证。Chojecki 第 3 节构造的好块能直接填入存在量词。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "如果 $(\\log x)^c$ 恰为整数，取等长的见证仍不合格。上述正系数吸收给出严格不等式，也覆盖这一情形。",
+      "clause": "strict-log-power-bound",
+      "conclusion": "令 $c=1/4$。因 $C(\\log x)^{1/12}>1$ 最终成立，故 $h(x)\\ge C(\\log x)^{1/3}>(\\log x)^{1/4}$。",
+      "definitions": "$\\texttt{Real.log}$ 是自然对数，实指数幂在正底数上取通常的实数幂，整数长度转换为实数再比较。",
+      "dependencies": "第 3 节把短块规模取为 $Y=AH\\log N$。五素数坏块的主项 $\\ll NY^3/(\\log N)^5$ 在 $H\\asymp(\\log N)^{1/3}$ 且比例常数足够小时小于可用起点数。",
+      "hypotheses": "Chojecki 定理 1 给出绝对常数 $C>0$ 与最终下界 $h(x)\\ge C(\\log x)^{1/3}$，采用该式时 $x$ 已足够大。",
+      "nonvacuity": "对数幂在实数尾区间无界，任何事先固定的串长都终将失效，定理 1 给出的增长足以支持这些见证。",
+      "quantifiers": "固定正指数之后，每个尾区间里的 $x$ 都需要一个满足严格下界的 $H$，该长度可随 $x$ 变化。",
+      "scope_and_credit": "原文第 79 页的严格下界是注册目标。Chojecki 的定理 1 和第 3 节给出该下界的已知书面解，公开讨论将三分之一次幂结果归功于 GPT-5.5 Pro。[书面解](https://www.ulam.ai/research/erdos852.pdf#page=1) · [作者署名说明](https://www.erdosproblems.com/forum/thread/852#post-5773)",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "981d600346d6d470459f557e5d350d16302888b4220c1448419d62d3847f1f3b",
+  "repository": "lean4human/L4H-20261216-031738-9C3B-RunsOfDistinctPrimeGapsHaveLogarithmicPowerLowerBound",
+  "reviewer_operation": "site-review-dBoA2lVC9WXe1rop55GicYRjP0KS8su-c1F6UGTqmTk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印刷第 79 页的原文同时给出严格下界、正指数、起点 $n<x$ 和从 $d_n$ 起的整串连续互异条件。索引题面与固定上游 $\\texttt{erdos\\_852.parts.i}$ 支持以一个实指数约束实数上的最终行为。固定稿两种语言给出同一量词与区间，Lean 把 $h(x)$ 下界写成可行长度见证。对固定起点，$H$ 个互异正整数的和至少为 $H(H+1)/2$，而素数定理给出 $p_{n+H}-p_n=O(H\\log H)$，故每个实数截点的有限起点集合确有最大可行长度。Chojecki 的第 3 节先取得 $\\gg N/\\log N$ 个短块，再对重复间隔的五、四、三素数见证应用筛上界。取 $H=\\lfloor\\eta(\\log N)^{1/3}\\rfloor$ 且固定的 $\\eta>0$ 足够小，坏块少于短块总数，且取整后的 $H$ 最终仍至少为未取整值的一半。对充分大的任意实数 $x$ 取 $M=\\lfloor x\\rfloor$、一基编号的 $N=p_M$，则 $\\pi(N)=M$，得到的 $n_1<M$ 可对应目标的 $n_0=n_1-1<x$，并保留整个间隔串。由 $\\log p_M\\sim\\log x$ 得 $h(x)\\ge C(\\log x)^{1/3}$。固定 $c=1/4$，最终有 $C(\\log x)^{1/12}>1$，因此严格超过目标下界。此书面结论是本题的已知状态。[原文](https://users.renyi.hu/~p_erdos/1985-17.pdf#page=6) · [书面解](https://www.ulam.ai/research/erdos852.pdf#page=1)",
+  "source_digest": "d154c383b2f6e7ec96a0392de82761aa467d3aba74b5cf75b5832c31bea93415",
+  "target_id": "proposition"
+}
